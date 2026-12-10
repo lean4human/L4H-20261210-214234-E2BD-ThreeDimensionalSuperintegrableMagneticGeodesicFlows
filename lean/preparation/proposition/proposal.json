@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Construct, in dimension three, maximally superintegrable magnetic geodesic flows with nontrivial magnetic fields, without a scalar potential, and with first integrals polynomial in momenta.",
+      "id": "construction",
+      "lean_fragment": "  ∃ (U : Set Position) (G : Position → Fin 3 → Fin 3 → ℝ)\n      (A : Position → Fin 3 → ℝ) (c : ℝ) (F : Fin 5 → Phase → ℝ)\n      (S : Fin 5 → Finset (Fin 3 → ℕ))\n      (a : Fin 5 → (Fin 3 → ℕ) → Position → ℝ),\n    let phase : Set Phase := Set.prod U (Set.univ : Set Position)\n    let H : Phase → ℝ := fun z =>\n      (1 / 2 : ℝ) * (Finset.univ.sum (fun i : Fin 3 =>\n        Finset.univ.sum (fun j : Fin 3 =>\n          G z.1 i j * (z.2 i + A z.1 i) * (z.2 j + A z.1 j)))) + c\n    IsOpen U ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x=(x_1,x_2,x_3)$ denote local coordinates on the base and $p=(p_1,p_2,p_3)$ the conjugate momenta.",
+      "id": "phase-coordinates",
+      "lean_fragment": "  let Position := Fin 3 → ℝ\n  let Phase := Position × Position\n  let e : Fin 3 → Position := fun i j => if j = i then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $(g^{ij}(x))$ for the symmetric, nondegenerate inverse metric",
+      "id": "inverse-metric",
+      "lean_fragment": "    (∀ i j, ContDiffOn ℝ ⊤ (fun x => G x i j) U) ∧\n    (∀ i, ContDiffOn ℝ ⊤ (fun x => A x i) U) ∧\n    (∀ x ∈ U, ∀ i j, G x i j = G x j i) ∧\n    (∀ x ∈ U, ∀ v : Position,\n      (∀ i, Finset.univ.sum (fun j : Fin 3 => G x i j * v j) = 0) → v = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A=\\sum_{i=1}^3 A_i(x)\\,dx_i$ for a local magnetic vector potential. The magnetic two-form is $B=dA$, and nontriviality means $B\\not\\equiv 0$.",
+      "id": "magnetic-field",
+      "lean_fragment": "    (∃ x ∈ U, ∃ i j, dx (fun y => A y j) x i - dx (fun y => A y i) x j ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The absence of a scalar potential means that, in local canonical coordinates, the Hamiltonian takes the form\n$$\nH(x,p)=\\frac12\\sum_{i,j=1}^3 g^{ij}(x)\\bigl(p_i+A_i(x)\\bigr)\\bigl(p_j+A_j(x)\\bigr)+c,\n\\qquad c\\in\\mathbb R.\n$$",
+      "id": "no-scalar-potential",
+      "lean_fragment": "    let H : Phase → ℝ := fun z =>\n      (1 / 2 : ℝ) * (Finset.univ.sum (fun i : Fin 3 =>\n        Finset.univ.sum (fun j : Fin 3 =>\n          G z.1 i j * (z.2 i + A z.1 i) * (z.2 j + A z.1 j)))) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maximal superintegrability in dimension three requires $2\\cdot 3-1=5$ smooth first integrals. Each is polynomial in the momenta, with coefficients that may vary smoothly with $x$.",
+      "id": "polynomial-integrals",
+      "lean_fragment": "    (∀ k, ContDiffOn ℝ ⊤ (F k) phase) ∧\n    (∀ k, ∀ α ∈ S k, ContDiffOn ℝ ⊤ (a k α) U) ∧\n    (∀ k, ∀ z ∈ phase,\n      F k z = (S k).sum (fun α =>\n        a k α z.1 * Finset.univ.prod (fun i : Fin 3 => z.2 i ^ α i))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=1,\\ldots,5$, require $\\{F_k,H\\}=0$, where $\\{\\cdot,\\cdot\\}$ is the canonical Poisson bracket.",
+      "id": "first-integral-condition",
+      "lean_fragment": "    (∀ k, ∀ z ∈ phase, poisson (F k) H z = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The five differentials $dF_1,\\ldots,dF_5$ must be linearly independent on a dense open subset of phase space.",
+      "id": "functional-independence",
+      "lean_fragment": "    phase ⊆ closure {z ∈ phase | LinearIndependent ℝ (fun k => fderiv ℝ (F k) z)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68174d5be091fd9e18e4470777d842a938c430fc",
+  "reading": {
+    "en": {
+      "contribution": "The target states local existence of a smooth three-dimensional metric and a nontrivial magnetic field. It uses a shifted kinetic Hamiltonian up to a constant and requires five smooth conserved momentum polynomials with independent differentials on a dense open subset of phase space.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev pose the construction in Problem 48 of section 8.1, page 52, in the first version of their 2026 survey Research problems on relations of Integrable Systems, Liouville Foliations, and Nijenhuis Geometry.",
+      "motivation": "The survey describes three-dimensional examples that rely on a scalar potential or fall short of maximal superintegrability by polynomial first integrals. The question asks whether a metric and magnetic field can provide five generically independent momentum-polynomial first integrals without a scalar potential.",
+      "statement": "Construct, in dimension three, maximally superintegrable magnetic geodesic flows with nontrivial magnetic fields, without a scalar potential, and with first integrals polynomial in momenta.",
+      "title": "Maximally superintegrable magnetic geodesic flows in dimension three"
+    },
+    "zh": {
+      "contribution": "冻结目标将原题写为局部存在命题，要求光滑三维度量、非平凡磁场，以及只容许加法常数的移位动能哈密顿量。五个光滑第一积分均为动量多项式，各自沿流守恒，且微分在相空间的稠密开子集上线性独立。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在其二〇二六年综述首版第八点一节第五十二页提出这一构造问题，原题编号为第四十八题。",
+      "motivation": "原文讨论的三维磁系统例子通常需要标量势。所讨论的无标量势例子在多项式第一积分的意义下只达到最小超可积，或须借助非多项式积分达到极大超可积。原题要求同时实现无标量势与极大多项式超可积性。",
+      "statement": "构造三维极大超可积磁测地流，要求磁场非平凡、无标量势，并且第一积分是动量的多项式。",
+      "title": "三维极大超可积磁测地流"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-214234-E2BD-ThreeDimensionalSuperintegrableMagneticGeodesicFlows",
+  "review_scope": {
+    "boundary_cases": "A single nonzero magnetic component suffices. The additive constant can be zero. Rank loss on a closed subset with empty interior is allowed by the generic independence condition.",
+    "correspondence": {
+      "conclusion": "There exists one such flow with five smooth momentum-polynomial first integrals. Each commutes with the Hamiltonian and their differentials are jointly independent on a dense open subset.",
+      "correspondence": "The target uses a pointwise trivial kernel, a nonzero exterior derivative component, a shifted double sum and finite monomials. The bracket and closure conditions express conservation and generic rank five.",
+      "definitions": "The local cotangent coordinates give three base variables and three conjugate momenta. The inverse metric is smooth, symmetric and nondegenerate. The magnetic form is the exterior derivative of a smooth local potential.",
+      "hypotheses": "The potential shifts both momentum factors in the kinetic Hamiltonian, which allows a real additive constant. Some magnetic component is nonzero at a point of the open base.",
+      "reviewer": "site-review-ydjR35Bp9-QG9DrYGr3cX9J32SJ63BNv0P8VtvLEjNU",
+      "scope": "The numbered sentence requests one construction with all its conditions. Section 8.1 gives the local Hamiltonian form and leaves metric signature, curvature, polynomial degree and completeness unspecified.",
+      "source_statement": "Problem 48 asks for a three-dimensional maximally superintegrable magnetic geodesic flow with a nontrivial magnetic field, no scalar potential, and momentum-polynomial first integrals."
+    },
+    "dependencies": "The target uses Mathlib real topology, smoothness, Fréchet derivatives, linear independence and finite sums and products. Frozen text supplies the clause anchors. The service and repository CI handle elaborated admission.",
+    "domains": "The base is open in real three-space and the phase has full momentum fibers. Restricting to a chart about a magnetic witness preserves smoothness, generic independence and momentum polynomiality. The open base itself is a three-manifold.",
+    "nonvacuity": "The magnetic witness excludes an empty base and an identically zero field. The remaining conditions constrain the smooth metric, the conserved polynomial functions, and the open dense rank-five locus.",
+    "preparer": "site-publication-68174d5be091fd9e18e4470777d842a938c430fc",
+    "reviewer": "site-review-ydjR35Bp9-QG9DrYGr3cX9J32SJ63BNv0P8VtvLEjNU",
+    "source_sha256": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83",
+    "target_digest": "9afef2a0145df2302dd7398a23b654471c98774af65a66bac188e74870c8a8d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "arXiv:2611.39065v1, §8.1, Problem 48, p. 52 (PDF p. 52)",
+    "path": "README.md",
+    "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev pose this construction problem in the cited version.",
+    "revision": "68174d5be091fd9e18e4470777d842a938c430fc",
+    "sha256": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83"
+  },
+  "source_digest": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83",
+  "sources": {
+    "README.md": {
+      "sha256": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(\n  let Position := Fin 3 → ℝ\n  let Phase := Position × Position\n  let e : Fin 3 → Position := fun i j => if j = i then 1 else 0\n  let dx : (Position → ℝ) → Position → Fin 3 → ℝ :=\n    fun f x i => fderiv ℝ f x (e i)\n  let poisson : (Phase → ℝ) → (Phase → ℝ) → Phase → ℝ :=\n    fun f h z =>\n      Finset.univ.sum (fun i : Fin 3 =>\n        fderiv ℝ f z (e i, 0) * fderiv ℝ h z (0, e i) -\n        fderiv ℝ f z (0, e i) * fderiv ℝ h z (e i, 0))\n  ∃ (U : Set Position) (G : Position → Fin 3 → Fin 3 → ℝ)\n      (A : Position → Fin 3 → ℝ) (c : ℝ) (F : Fin 5 → Phase → ℝ)\n      (S : Fin 5 → Finset (Fin 3 → ℕ))\n      (a : Fin 5 → (Fin 3 → ℕ) → Position → ℝ),\n    let phase : Set Phase := Set.prod U (Set.univ : Set Position)\n    let H : Phase → ℝ := fun z =>\n      (1 / 2 : ℝ) * (Finset.univ.sum (fun i : Fin 3 =>\n        Finset.univ.sum (fun j : Fin 3 =>\n          G z.1 i j * (z.2 i + A z.1 i) * (z.2 j + A z.1 j)))) + c\n    IsOpen U ∧\n    (∀ i j, ContDiffOn ℝ ⊤ (fun x => G x i j) U) ∧\n    (∀ i, ContDiffOn ℝ ⊤ (fun x => A x i) U) ∧\n    (∀ x ∈ U, ∀ i j, G x i j = G x j i) ∧\n    (∀ x ∈ U, ∀ v : Position,\n      (∀ i, Finset.univ.sum (fun j : Fin 3 => G x i j * v j) = 0) → v = 0) ∧\n    (∃ x ∈ U, ∃ i j, dx (fun y => A y j) x i - dx (fun y => A y i) x j ≠ 0) ∧\n    (∀ k, ContDiffOn ℝ ⊤ (F k) phase) ∧\n    (∀ k, ∀ α ∈ S k, ContDiffOn ℝ ⊤ (a k α) U) ∧\n    (∀ k, ∀ z ∈ phase,\n      F k z = (S k).sum (fun α =>\n        a k α z.1 * Finset.univ.prod (fun i : Fin 3 => z.2 i ^ α i))) ∧\n    (∀ k, ∀ z ∈ phase, poisson (F k) H z = 0) ∧\n    phase ⊆ closure {z ∈ phase | LinearIndependent ℝ (fun k => fderiv ℝ (F k) z)}\n)\n)\n",
+    "state": "preparing",
+    "target_digest": "9afef2a0145df2302dd7398a23b654471c98774af65a66bac188e74870c8a8d5"
+  },
+  "target_id": "proposition"
+}
