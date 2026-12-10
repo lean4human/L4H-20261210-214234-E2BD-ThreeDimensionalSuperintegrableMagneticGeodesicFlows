@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-214234-E2BD-ThreeDimensionalSuperintegrableMagneticGeodesicFlows",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Construct, in dimension three, maximally superintegrable magnetic geodesic flows with nontrivial magnetic fields, without a scalar potential, and with first integrals polynomial in momenta.",
+          "title": "Maximally superintegrable magnetic geodesic flows in dimension three",
+          "value": "Constructing such a flow would provide a three-dimensional magnetic geodesic system with the maximal number of independent polynomial first integrals using only a metric and a nonzero magnetic field."
+        },
+        "zh": {
+          "statement": "构造三维极大超可积磁测地流，要求磁场非平凡、无标量势，并且第一积分是动量的多项式。",
+          "title": "三维极大超可积磁测地流",
+          "value": "这样的构造将在三维给出一个仅由度量和非零磁场确定的磁测地系统，其函数独立的多项式第一积分达到最大个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "arXiv:2611.39065v1, §8.1, Problem 48, p. 52 (PDF p. 52)",
+        "path": "README.md",
+        "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev pose this construction problem in the cited version.",
+        "revision": "68174d5be091fd9e18e4470777d842a938c430fc",
+        "sha256": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83"
+      },
+      "state": "preparing",
+      "target_digest": "9afef2a0145df2302dd7398a23b654471c98774af65a66bac188e74870c8a8d5"
+    }
+  }
 }
