@@ -24,6 +24,30 @@
           "value": "这样的构造将在三维给出一个仅由度量和非零磁场确定的磁测地系统，其函数独立的多项式第一积分达到最大个数。"
         }
       },
+      "review": {
+        "boundary_cases": "A single nonzero magnetic component suffices. The additive constant can be zero. Rank loss on a closed subset with empty interior is allowed by the generic independence condition.",
+        "correspondence": {
+          "conclusion": "There exists one such flow with five smooth momentum-polynomial first integrals. Each commutes with the Hamiltonian and their differentials are jointly independent on a dense open subset.",
+          "correspondence": "The target uses a pointwise trivial kernel, a nonzero exterior derivative component, a shifted double sum and finite monomials. The bracket and closure conditions express conservation and generic rank five.",
+          "definitions": "The local cotangent coordinates give three base variables and three conjugate momenta. The inverse metric is smooth, symmetric and nondegenerate. The magnetic form is the exterior derivative of a smooth local potential.",
+          "hypotheses": "The potential shifts both momentum factors in the kinetic Hamiltonian, which allows a real additive constant. Some magnetic component is nonzero at a point of the open base.",
+          "reviewer": "site-review-ydjR35Bp9-QG9DrYGr3cX9J32SJ63BNv0P8VtvLEjNU",
+          "scope": "The numbered sentence requests one construction with all its conditions. Section 8.1 gives the local Hamiltonian form and leaves metric signature, curvature, polynomial degree and completeness unspecified.",
+          "source_statement": "Problem 48 asks for a three-dimensional maximally superintegrable magnetic geodesic flow with a nontrivial magnetic field, no scalar potential, and momentum-polynomial first integrals."
+        },
+        "dependencies": "The target uses Mathlib real topology, smoothness, Fréchet derivatives, linear independence and finite sums and products. Frozen text supplies the clause anchors. The service and repository CI handle elaborated admission.",
+        "domains": "The base is open in real three-space and the phase has full momentum fibers. Restricting to a chart about a magnetic witness preserves smoothness, generic independence and momentum polynomiality. The open base itself is a three-manifold.",
+        "evidence": {
+          "audit_sha256": "962b5c3ad1c93dad4847a0f5e268594fe3333cd16c4f1c95528fa5dde1eea27f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85834674cbc9acbb0c958619ef900ac4702dbddc4b26b8ba2ca0aa2d29823506"
+        },
+        "nonvacuity": "The magnetic witness excludes an empty base and an identically zero field. The remaining conditions constrain the smooth metric, the conserved polynomial functions, and the open dense rank-five locus.",
+        "preparer": "site-publication-68174d5be091fd9e18e4470777d842a938c430fc",
+        "reviewer": "site-review-ydjR35Bp9-QG9DrYGr3cX9J32SJ63BNv0P8VtvLEjNU",
+        "source_sha256": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83",
+        "target_digest": "9afef2a0145df2302dd7398a23b654471c98774af65a66bac188e74870c8a8d5"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "68174d5be091fd9e18e4470777d842a938c430fc",
         "sha256": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9afef2a0145df2302dd7398a23b654471c98774af65a66bac188e74870c8a8d5"
     }
   }

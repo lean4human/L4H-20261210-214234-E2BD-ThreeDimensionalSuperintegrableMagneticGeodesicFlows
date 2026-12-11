@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A chart about a magnetic witness suffices because the paper specifies the Hamiltonian locally. An open subset of real three-space can itself serve as the smooth base manifold.",
+      "clause": "construction",
+      "conclusion": "The positive proposition asserts existence of the construction asked for in Problem 48. Its negation would rule out every such construction.",
+      "definitions": "The phase is the product of the open base with the full three-dimensional real momentum fiber.",
+      "dependencies": "The target uses Mathlib real spaces, topology, derivatives and finite families to state the existence problem.",
+      "hypotheses": "Each requirement applies to the same construction. The original request leaves the base manifold and metric to be chosen.",
+      "nonvacuity": "The nonzero magnetic component forces a nonempty base and hence a nonempty phase. All remaining constraints have to hold on that chosen domain.",
+      "quantifiers": "One existential choice supplies the open base, inverse metric, vector potential, constant and family of five integrals together with their polynomial data.",
+      "scope_and_credit": "Bolsinov, Konyaev, and Matveev pose the joint construction as section 8.1, Problem 48. Its properties concern the same flow.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The phase contains zero and arbitrary momenta over each base point. There is no restriction to an energy hypersurface.",
+      "clause": "phase-coordinates",
+      "conclusion": "The base and conjugate momentum order agrees with the Hamiltonian, momentum monomials, and Poisson bracket in the target.",
+      "definitions": "The position type is the space of real-valued functions on a three-element index type. Phase pairs two such functions.",
+      "dependencies": "Coordinate basis vectors give the directions for the base and momentum partial derivatives used by the canonical bracket.",
+      "hypotheses": "A local cotangent chart gives the two ordered coordinate triples in the three-dimensional setting of section 8.1.",
+      "nonvacuity": "Each base point contributes a full real momentum fiber. The magnetic witness ensures that these fibers exist.",
+      "quantifiers": "Base and momentum coordinates each range over a triple of real numbers. All momenta over each base point are admitted.",
+      "scope_and_credit": "The coordinate description implements the cotangent-bundle setting and local Hamiltonian convention of section 8.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indefinite signature is allowed by the nondegeneracy hypothesis. The matrix is invertible at every point in the base.",
+      "clause": "inverse-metric",
+      "conclusion": "The inverse metric determines the smooth metric by inversion at each base point and defines the quadratic kinetic term.",
+      "definitions": "The matrix entries are contravariant metric coefficients. Zero product with the matrix implies a zero vector exactly when the square matrix has trivial kernel.",
+      "dependencies": "Finite-dimensional real linear algebra equates a trivial kernel with invertibility, and inversion on invertible matrices is smooth.",
+      "hypotheses": "Section 8.1 requires a nondegenerate kinetic bilinear form. Smoothness and symmetry are the metric conditions, with signature free.",
+      "nonvacuity": "The magnetic witness forces the pointwise metric conditions to constrain the matrix at a point of the base.",
+      "quantifiers": "Every matrix entry is smooth on the base. At each base point symmetry holds for every pair of indices and the kernel test applies to every vector.",
+      "scope_and_credit": "The convention is fixed in the opening of section 8.1. Problem 48 imposes neither a signature nor a curvature requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices give a zero component by antisymmetry. The field may vanish at other points of the open set.",
+      "clause": "magnetic-field",
+      "conclusion": "A nonzero component witness is equivalent to the magnetic two-form being nonzero at some point.",
+      "definitions": "The exterior derivative of the local potential is the antisymmetrized first derivative of its coefficient functions.",
+      "dependencies": "The coordinate derivative abbreviation evaluates the Fréchet derivative along the indicated unit vector.",
+      "hypotheses": "The potential is smooth on the open base and is the same potential as in the Hamiltonian momentum shifts.",
+      "nonvacuity": "The condition excludes the empty base and potentials whose exterior derivative vanishes throughout the base.",
+      "quantifiers": "There exists a base point and a pair of indices for which the corresponding magnetic component is nonzero.",
+      "scope_and_credit": "Nontrivial magnetic field comes from the numbered request. The local potential convention comes from the paragraph immediately following it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant may be zero. Expanding the shifted square can produce coordinate-dependent terms that belong to the specified kinetic expression.",
+      "clause": "no-scalar-potential",
+      "conclusion": "This is exactly the local Hamiltonian form specified immediately after Problem 48, with the repeated indices written as finite sums.",
+      "definitions": "The Hamiltonian uses one half of the inverse metric quadratic form on the shifted canonical momenta, with one additive constant.",
+      "dependencies": "A magnetic gauge change translates canonical momentum to preserve the shifted momentum. Such a translation preserves fiber polynomiality.",
+      "hypotheses": "Both momentum factors use the same smooth potential and the same sign convention. The extra real term is independent of position and momentum.",
+      "nonvacuity": "The nondegenerate metric gives a nontrivial kinetic part. The additive constant has zero differential and leaves the flow unchanged.",
+      "quantifiers": "A single real constant is chosen for the system, and the Hamiltonian expression holds at all phase points in the chosen chart.",
+      "scope_and_credit": "The source of this convention is section 8.1, page 52, in the paragraph directly following the numbered question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero terms and zero coefficients are allowed within an integral. A constant function as an entire integral fails joint independence.",
+      "clause": "polynomial-integrals",
+      "conclusion": "The finite representation implements momentum polynomiality for the whole family, with conservation and independence constrained by subsequent conjuncts.",
+      "definitions": "The natural-number exponent triples specify products of the three powers of the canonical momenta. Smooth coefficient functions depend on the base point.",
+      "dependencies": "Finite sums and products represent the momentum polynomials. Linear coordinate changes and magnetic gauge translations preserve their polynomial character.",
+      "hypotheses": "The five functions are smooth on the phase and coefficients belonging to the selected finite support are smooth on the base.",
+      "nonvacuity": "The polynomial identities hold on the same nonempty phase used for the rank test, which excludes constant or redundant families.",
+      "quantifiers": "Each of the five functions has a finite collection of exponent triples, with smooth coefficients, and the polynomial identity holds at every phase point.",
+      "scope_and_credit": "The definition in section 8.1 asks for twice the dimension minus one independent polynomial integrals and sets no degree bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conservation also holds where the rank drops. Brackets between members of the first-integral family may be nonzero.",
+      "clause": "first-integral-condition",
+      "conclusion": "Each function is constant along the local Hamiltonian flow by vanishing of its canonical Poisson bracket with the Hamiltonian.",
+      "definitions": "The canonical bracket sums base derivatives of the first function times momentum derivatives of the second, minus the products with these roles interchanged.",
+      "dependencies": "Canonical symplectic coordinates give the coordinate Poisson bracket in Target. Openness of the domain identifies the derivatives with the local derivatives there.",
+      "hypotheses": "The candidate integrals and the Hamiltonian are smooth on the open chart. The Hamiltonian is smooth by its shifted-square expression.",
+      "nonvacuity": "The invertible metric gives a nonzero momentum derivative of the Hamiltonian away from the shifted zero section. The condition constrains the functions along the resulting dynamics.",
+      "quantifiers": "For every integral index and every point of the chosen phase, the bracket with the same Hamiltonian vanishes.",
+      "scope_and_credit": "Conservation is the meaning of first integral in Problem 48. The algebraic relation for brackets of different integrals is the separate Problem 47.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank may drop on a closed set with empty interior. Dependence throughout a nonempty relatively open set would violate density.",
+      "clause": "functional-independence",
+      "conclusion": "The rank-five locus is open and dense, giving the generic functional independence required by the frozen manuscript.",
+      "definitions": "The Fréchet derivatives are covectors. Their linear independence gives rank five, and phase inclusion in the ambient closure gives relative density.",
+      "dependencies": "A nonzero five-by-five minor remains nonzero locally by continuity. This supplies openness in addition to the density conjunct.",
+      "hypotheses": "The smooth functions on an open chart have continuous differentials. Rank five for a family of five covectors is an open condition there.",
+      "nonvacuity": "The magnetic witness forces a nonempty phase. The dense rank-five locus must then be nonempty and cannot be obtained from redundant integrals.",
+      "quantifiers": "The closure of the locus where all five real differentials are linearly independent contains every point of the phase.",
+      "scope_and_credit": "The source says functionally independent without specifying an exceptional set in section 8.1. Both frozen-language assumptions use the generic dense-open convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85834674cbc9acbb0c958619ef900ac4702dbddc4b26b8ba2ca0aa2d29823506",
+  "repository": "lean4human/L4H-20261210-214234-E2BD-ThreeDimensionalSuperintegrableMagneticGeodesicFlows",
+  "reviewer_operation": "site-review-ydjR35Bp9-QG9DrYGr3cX9J32SJ63BNv0P8VtvLEjNU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 48 on page 52 gives the full numbered request, followed by the local shifted kinetic Hamiltonian convention. Section 8.1 supplies the nondegenerate metric and the count of functionally independent momentum polynomials. The clauses cover the existence direction, local cotangent domain, inverse metric, nontrivial magnetic field, absence of a separate scalar potential, polynomiality, conservation, and generic independence. The neighboring Poisson-algebra and Tannery-metric questions have separate numbers.",
+  "source_digest": "512458eadceee364638f9fd6b0eac8362d438ac06918d74fc33a2285d6107c83",
+  "target_id": "proposition"
+}
